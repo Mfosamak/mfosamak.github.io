@@ -108,7 +108,10 @@ section{padding:64px 0}
 .intro li{display:flex;gap:10px;font-weight:700}
 .intro li::before{content:"";flex:none;width:24px;height:24px;margin-top:3px;border-radius:7px;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/15px no-repeat}
 .intro .logo{background:#fff;border-radius:22px;padding:18px;box-shadow:0 14px 40px #0b2a5522}
-@media(max-width:820px){.intro{grid-template-columns:1fr}.intro .logo{max-width:340px;margin:0 auto}}
+.vid{position:relative;max-width:340px;width:100%;margin-inline:auto;border-radius:24px;overflow:hidden;border:6px solid var(--navy);box-shadow:0 18px 44px #0b2a5540;background:var(--navy)}
+.vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+#snd{position:absolute;top:12px;right:12px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:var(--or);color:#fff;font:700 15px Tajawal,sans-serif;cursor:pointer}
+@media(max-width:820px){.intro{grid-template-columns:1fr}}
 
 #services{background:var(--soft)}
 .svc{display:grid;gap:26px}
@@ -236,7 +239,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;ali
           <li>تواصل سريع ومباشر على واتساب.</li>
         </ul>
       </div>
-      <div class="logo"><img src="img/logo.jpg" alt="شعار محمد سمك - مصمم جرافيك مصري" loading="lazy"></div>
+      <div class="vid"><video src="video/samak-motion.mp4" poster="video/poster.jpg" muted loop playsinline autoplay preload="metadata" controls aria-label="فيديو موشن جرافيك من سمك نت"></video><button type="button" id="snd">تشغيل الصوت</button></div>
     </div>
   </div>
 </section>
@@ -337,6 +340,10 @@ $('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
+const v=document.querySelector('.vid video'),sb=$('snd');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+sb.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}sb.textContent=v.muted?'تشغيل الصوت':'كتم الصوت'};
+v.addEventListener('volumechange',()=>sb.textContent=v.muted?'تشغيل الصوت':'كتم الصوت');
 const nav=$('nav'),bg=$('burger');
 bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
