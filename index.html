@@ -492,7 +492,7 @@ const WA='201066960232';
 const CAM=`<svg viewBox="0 0 200 200" class="cam" role="img" aria-label="تصوير"><rect x="20" y="55" width="160" height="110" rx="18" fill="#fff"/><rect x="62" y="38" width="56" height="26" rx="8" fill="#fff"/><circle cx="100" cy="110" r="40" fill="#0b2a55"/><circle cx="100" cy="110" r="27" fill="#ff6a00"/><circle cx="91" cy="101" r="8" fill="#fff" opacity=".8"/><rect x="142" y="70" width="22" height="12" rx="4" fill="#ff6a00"/></svg>`;
 const deps=[
  ['design','قسم التصميم','مواقع إلكترونية وبرامج وتصميم جرافيك احترافي يفرق مع زباينك.',['w6','w2'],['تصميم مواقع إلكترونية','تصميم برامج',['تصميم جرافيك',['تصميمات دعاية وإعلان','تصميم صور','تصميم لوجو وهوية بصرية','بوستات وستوريز سوشيال ميديا','تصميم منيوهات مطاعم وكافيهات','كروت شخصية وفلايرات وبروشورات']]]],
- ['photo','قسم التصوير','صور احترافية لمنتجاتك ومحلك تخلي شغلك يبان أحسن على السوشيال.',null,['تصوير منتجات','تصوير محلات ومطاعم وكافيهات','تصوير أكلات ومشروبات للمنيو','صور وفيديوهات قصيرة (ريلز) للسوشيال']],
+ ['photo','قسم التصوير','صور احترافية لمنتجاتك ومحلك تخلي شغلك يبان أحسن على السوشيال.',['p6','p11'],['تصوير منتجات','تصوير محلات ومطاعم وكافيهات','تصوير أكلات ومشروبات للمنيو','صور وفيديوهات قصيرة (ريلز) للسوشيال']],
  ['print','قسم الطباعة','من التصميم لحد ما المطبوع يوصلك جاهز، بخامات وجودة كويسة.',['w5','w8'],['كروت شخصية','فلايرات وبروشورات','منيوهات','ستيكرات وليبلات','بنرات وفليكس','أوراق رسمية وأظرف']],
  ['ads','قسم الدعاية والإعلان','نوصّل مشروعك للناس الصح، على الأرض وعلى الإنترنت.',['w7','w3'],['تصميم وتنفيذ يافطات المحلات','إدارة صفحات فيسبوك وإنستجرام','حملات إعلانات ممولة','خطة دعاية لافتتاح محل أو عرض جديد']]
 ];
@@ -512,8 +512,9 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))retu
 let hold=false;const hero=document.querySelector('.hero');hero.onmouseenter=()=>hold=true;hero.onmouseleave=()=>hold=false;hero.addEventListener('focusin',()=>hold=true);hero.addEventListener('focusout',()=>hold=false);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)go(cur+1)},5000);
 
-$('ddl').innerHTML=deps.map(([id,t])=>`<li><a href="#d-${id}">${t}</a></li>`).join('');
-$('svc').innerHTML=deps.map(([id,t,d,im,items])=>`<article class="dep" id="d-${id}"><div class="dpic${im?'':' solo'}">${pics(im,t,1)}</div><div><h3>${t}</h3><p>${d}</p><ul>${items.map(x=>Array.isArray(x)?`<li class="grp"><span>${x[0]}</span><ul>${x[1].map(y=>`<li>${y}</li>`).join('')}</ul></li>`:`<li>${x}</li>`).join('')}</ul><a class="btn wa-link" href="#">اطلب من ${t.replace('قسم ','')}</a></div></article>`).join('');
+const PG={design:'design.html',photo:'photography.html',print:'printing.html',ads:'advertising.html'};
+$('ddl').innerHTML=deps.map(([id,t])=>`<li><a href="${PG[id]}">${t}</a></li>`).join('');
+$('svc').innerHTML=deps.map(([id,t,d,im,items])=>`<article class="dep" id="d-${id}"><div class="dpic${im?'':' solo'}">${pics(im,t,1)}</div><div><h3>${t}</h3><p>${d}</p><ul>${items.map(x=>Array.isArray(x)?`<li class="grp"><span>${x[0]}</span><ul>${x[1].map(y=>`<li>${y}</li>`).join('')}</ul></li>`:`<li>${x}</li>`).join('')}</ul><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn wa-link" href="#">اطلب من ${t.replace('قسم ','')}</a><a class="btn out" href="${PG[id]}">اعرف أكتر</a></div></div></article>`).join('');
 $('fs').innerHTML=deps.map(([,t])=>`<option>${t.replace('قسم ','')}</option>`).join('')+'<option>حاجة تانية</option>';
 
 const gal=[['g1','مكتب محاماة'],['g2','معمل تحاليل'],['g3','مغسلة ملابس'],['g4','منيو مطعم مشويات'],['g5','روشتة طبيب'],['g6','منيو مطعم مشويات'],['g7','قائمة أسعار مغسلة'],['g8','كارت عيادة'],['g9','بانر نادي رياضي'],['g10','بانر نادي رياضي']];
