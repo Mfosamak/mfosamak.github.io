@@ -1,0 +1,15 @@
+{
+ "name": "سمك نت استديو",
+ "short_name": "سمك نت",
+ "description": "كل اللي مشروعك محتاجه في مكان واحد: تصميم، تصوير، طباعة، دعاية، وبراويز.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0b2a55",
+ "icons": [
+  {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"}
+ ]
+}
