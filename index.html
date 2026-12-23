@@ -95,6 +95,41 @@
    "@type": "Offer",
    "itemOffered": {
     "@type": "Service",
+    "name": "تصميم مواقع إلكترونية"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "تصميم برامج"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "تصميم جرافيك"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "تصميمات دعاية وإعلان"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "تصميم صور"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
     "name": "تصميم لوجو وهوية بصرية"
    }
   },
@@ -269,8 +304,15 @@ section{padding:64px 0}
 .dep p{color:var(--mut);margin:10px 0}
 .dep ul{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
 .dep li{display:flex;gap:8px;font-weight:700;font-size:16px}
+.dep li.grp{display:block;grid-column:1/-1}
+.dep li.grp>span{display:flex;gap:8px}
+.dep li.grp>span::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:3px;background:var(--or)}
+.dep li.grp ul{grid-template-columns:1fr 1fr;list-style:none;margin:6px 0 0;padding-inline-start:22px;display:grid;gap:6px;border-inline-start:2px dashed var(--line)}
+.dep li.grp li{font-weight:500;font-size:15px}
+.dep li.grp::before{display:none}
+.dep li li::before{width:7px;height:7px;background:var(--navy)}
 .dep li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:3px;background:var(--or)}
-@media(max-width:820px){.dep{grid-template-columns:1fr;padding:18px}.dep:nth-child(even) .dpic{order:0}.dep ul{grid-template-columns:1fr}}
+@media(max-width:820px){.dep{grid-template-columns:1fr;padding:18px}.dep:nth-child(even) .dpic{order:0}.dep ul,.dep li.grp ul{grid-template-columns:1fr}}
 .gal{columns:3 260px;column-gap:14px}
 .gal button{all:unset;display:block;width:100%;margin-bottom:14px;break-inside:avoid;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #0b2a5520;background:#fff}
 .gal button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
@@ -449,7 +491,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;ali
 const WA='201066960232';
 const CAM=`<svg viewBox="0 0 200 200" class="cam" role="img" aria-label="تصوير"><rect x="20" y="55" width="160" height="110" rx="18" fill="#fff"/><rect x="62" y="38" width="56" height="26" rx="8" fill="#fff"/><circle cx="100" cy="110" r="40" fill="#0b2a55"/><circle cx="100" cy="110" r="27" fill="#ff6a00"/><circle cx="91" cy="101" r="8" fill="#fff" opacity=".8"/><rect x="142" y="70" width="22" height="12" rx="4" fill="#ff6a00"/></svg>`;
 const deps=[
- ['design','قسم التصميم','لوجوهات وهوية بصرية وبوستات سوشيال ميديا بشكل احترافي يفرق مع زباينك.',['w6','w2'],['تصميم لوجو وهوية بصرية كاملة','بوستات وستوريز سوشيال ميديا','تصميم منيوهات مطاعم وكافيهات','كروت شخصية وفلايرات وبروشورات','تصميم إعلانات ممولة']],
+ ['design','قسم التصميم','مواقع إلكترونية وبرامج وتصميم جرافيك احترافي يفرق مع زباينك.',['w6','w2'],['تصميم مواقع إلكترونية','تصميم برامج',['تصميم جرافيك',['تصميمات دعاية وإعلان','تصميم صور','تصميم لوجو وهوية بصرية','بوستات وستوريز سوشيال ميديا','تصميم منيوهات مطاعم وكافيهات','كروت شخصية وفلايرات وبروشورات']]]],
  ['photo','قسم التصوير','صور احترافية لمنتجاتك ومحلك تخلي شغلك يبان أحسن على السوشيال.',null,['تصوير منتجات','تصوير محلات ومطاعم وكافيهات','تصوير أكلات ومشروبات للمنيو','صور وفيديوهات قصيرة (ريلز) للسوشيال']],
  ['print','قسم الطباعة','من التصميم لحد ما المطبوع يوصلك جاهز، بخامات وجودة كويسة.',['w5','w8'],['كروت شخصية','فلايرات وبروشورات','منيوهات','ستيكرات وليبلات','بنرات وفليكس','أوراق رسمية وأظرف']],
  ['ads','قسم الدعاية والإعلان','نوصّل مشروعك للناس الصح، على الأرض وعلى الإنترنت.',['w7','w3'],['تصميم وتنفيذ يافطات المحلات','إدارة صفحات فيسبوك وإنستجرام','حملات إعلانات ممولة','خطة دعاية لافتتاح محل أو عرض جديد']]
@@ -471,7 +513,7 @@ let hold=false;const hero=document.querySelector('.hero');hero.onmouseenter=()=>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)go(cur+1)},5000);
 
 $('ddl').innerHTML=deps.map(([id,t])=>`<li><a href="#d-${id}">${t}</a></li>`).join('');
-$('svc').innerHTML=deps.map(([id,t,d,im,items])=>`<article class="dep" id="d-${id}"><div class="dpic${im?'':' solo'}">${pics(im,t,1)}</div><div><h3>${t}</h3><p>${d}</p><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn wa-link" href="#">اطلب من ${t.replace('قسم ','')}</a></div></article>`).join('');
+$('svc').innerHTML=deps.map(([id,t,d,im,items])=>`<article class="dep" id="d-${id}"><div class="dpic${im?'':' solo'}">${pics(im,t,1)}</div><div><h3>${t}</h3><p>${d}</p><ul>${items.map(x=>Array.isArray(x)?`<li class="grp"><span>${x[0]}</span><ul>${x[1].map(y=>`<li>${y}</li>`).join('')}</ul></li>`:`<li>${x}</li>`).join('')}</ul><a class="btn wa-link" href="#">اطلب من ${t.replace('قسم ','')}</a></div></article>`).join('');
 $('fs').innerHTML=deps.map(([,t])=>`<option>${t.replace('قسم ','')}</option>`).join('')+'<option>حاجة تانية</option>';
 
 const gal=[['g1','مكتب محاماة'],['g2','معمل تحاليل'],['g3','مغسلة ملابس'],['g4','منيو مطعم مشويات'],['g5','روشتة طبيب'],['g6','منيو مطعم مشويات'],['g7','قائمة أسعار مغسلة'],['g8','كارت عيادة'],['g9','بانر نادي رياضي'],['g10','بانر نادي رياضي']];
