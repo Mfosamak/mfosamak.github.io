@@ -15,7 +15,7 @@ d.innerHTML='<button class="lb-x" aria-label="إغلاق">×</button><button cla
 document.body.append(d);
 const im=d.querySelector('img'),cap=d.querySelector('figcaption'),req=d.querySelector('.lb-act a');let list=[],i=0;
 const show=()=>{const b=list[i],t=b.dataset.t||b.querySelector('img').alt.replace(' - من أعمال سمك نت','');im.src=b.dataset.s;im.alt=b.querySelector('img').alt;cap.textContent=t;req.href=wa('أهلاً سمك نت، عايز شغل شبه ده: '+t)};
-document.addEventListener('click',e=>{const b=e.target.closest('.gal button');if(!b)return;list=[...b.parentElement.children].filter(x=>!x.hidden);i=list.indexOf(b);show();d.showModal()});
+document.addEventListener('click',e=>{const b=e.target.closest('.gal button,.featimg');if(!b)return;list=b.classList.contains('featimg')?[b]:[...b.parentElement.children].filter(x=>!x.hidden);d.querySelectorAll('.lb-nav').forEach(n=>n.hidden=list.length<2);i=list.indexOf(b);show();d.showModal()});
 d.querySelector('.lb-x').onclick=()=>d.close();
 d.querySelector('.lb-prev').onclick=()=>{i=(i-1+list.length)%list.length;show()};
 d.querySelector('.lb-next').onclick=()=>{i=(i+1)%list.length;show()};

@@ -307,3 +307,9 @@ footer .fsoc svg{width:18px;height:18px;fill:currentColor}
 
 .phero .art img.real{aspect-ratio:4/5;object-fit:cover;border-radius:10px}
 :where(img[height]){height:auto}
+.feat{margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
+.featimg{all:unset;cursor:zoom-in;display:block;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #0b2a5530}
+.featimg:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.featimg img{width:100%;display:block}
+.feat figcaption{font-size:20px;line-height:1.8}.feat figcaption .btn{margin-top:14px}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
