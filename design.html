@@ -283,12 +283,13 @@ section{padding:64px 0}
 
 .quick{background:var(--or);padding:0}
 .qt{margin:0;padding-top:16px;text-align:center;color:#fff;font-weight:900;font-size:clamp(22px,3vw,30px)}
-.quick ul{list-style:none;margin:0;padding:14px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick ul{list-style:none;margin:0;padding:14px 0 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .quick a{display:block;text-decoration:none;color:#fff}.quick li:hover{background:#071d3d}
 .quick li{background:var(--navy);border-radius:14px;padding:12px 14px;color:#fff;text-align:center}
 .quick span{color:#ffd2b3}
 .quick b{display:block;font-size:17px}.quick span{font-size:14px;opacity:.95}
-@media(max-width:900px){.quick ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.quick ul{grid-template-columns:repeat(2,minmax(0,1fr))}.quick li:last-child{grid-column:1/-1}}
+.slide:nth-child(5) .pics img,#d-frames .dpic img{border:14px solid #8a5a2b;outline:5px solid #c08a4e;outline-offset:-9px;border-radius:4px;box-shadow:inset 0 0 0 4px #fff,0 22px 50px #0009}
 #services{background:var(--soft)}
 .svc{display:grid;gap:26px}
 .dep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:34px;align-items:center;background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px #0b2a5514;scroll-margin-top:110px}
@@ -389,6 +390,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;ali
 .phero .art{position:relative;aspect-ratio:4/3;max-width:440px;width:100%;margin-inline:auto}
 .phero .art img{position:absolute;width:58%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:5px solid #fff;box-shadow:0 20px 44px #0009}
 .phero .art img:first-child{top:0;left:4%;transform:rotate(-4deg);z-index:2}.phero .art img:last-child{bottom:0;right:0;transform:rotate(5deg)}
+.phero .art img.fr{border:14px solid #8a5a2b;outline:5px solid #c08a4e;outline-offset:-9px;border-radius:4px;box-shadow:inset 0 0 0 4px #fff,0 20px 44px #0009}
 .phero .art.solo{display:grid;place-items:center}.phero .cam{width:60%}
 @media(max-width:820px){.phero .w{grid-template-columns:1fr}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
@@ -444,7 +446,7 @@ details p{margin:0 0 16px;color:var(--mut)}
       <ul>
         <li><a href="./">الرئيسية</a></li>
         <li class="dd"><button type="button" id="ddb" aria-expanded="false">أقسامنا <i class="caret"></i></button>
-          <ul><li><a href="design.html" aria-current=page>قسم التصميم</a></li><li><a href="photography.html">قسم التصوير</a></li><li><a href="printing.html">قسم الطباعة</a></li><li><a href="advertising.html">قسم الدعاية والإعلان</a></li></ul>
+          <ul><li><a href="design.html" aria-current=page>قسم التصميم</a></li><li><a href="photography.html">قسم التصوير</a></li><li><a href="printing.html">قسم الطباعة</a></li><li><a href="advertising.html">قسم الدعاية والإعلان</a></li><li><a href="frames.html">قسم البراويز</a></li></ul>
         </li>
         <li><a href="./#work">أعمالنا</a></li>
         <li><a href="./#advertise">أعلن معنا</a></li>
@@ -514,7 +516,7 @@ details p{margin:0 0 16px;color:var(--mut)}
 <section>
   <div class="w">
     <h2 class="bar">أقسام تانية</h2>
-    <div class="others"><a href="photography.html">قسم التصوير</a><a href="printing.html">قسم الطباعة</a><a href="advertising.html">قسم الدعاية والإعلان</a></div>
+    <div class="others"><a href="photography.html">قسم التصوير</a><a href="printing.html">قسم الطباعة</a><a href="advertising.html">قسم الدعاية والإعلان</a><a href="frames.html">قسم البراويز</a></div>
   </div>
 </section>
 </main>
